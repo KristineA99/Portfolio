@@ -11,7 +11,7 @@ function Projects({ items }: ProjectsProps) {
       <h2>Prosjekter</h2>
       <div className="project-grid">
         {items.map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
     </section>

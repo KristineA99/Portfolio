@@ -20,9 +20,13 @@ export type SkillGroup = {
 }
 
 export type Project = {
+  slug: string // brukes i lenken, f.eks. /prosjekter/kravlos (små bokstaver, ingen æøå eller mellomrom)
   title: string
-  description: string
-  image?: string // valgfritt: f.eks. '/images/kravlos.jpg' (legg bildet i public/images)
+  category: string // hva slags prosjekt det er
+  description: string // kort tekst som vises på forsiden
+  intro: string // lengre tekst som vises på prosjektsiden
+  image?: string // forsidebilde, f.eks. '/images/prosjekter/kravlos/forside.jpg'
+  images?: string[] // flere bilder som vises på prosjektsiden
 }
 
 export const name = 'Kristine Aga'
@@ -206,28 +210,53 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
+    slug: 'kravlos',
     title: 'Kravløs',
+    category: 'Emballasjedesign og visuell identitet',
     description:
       'Emballasje og identitet for en hard seltzer med smakskombinasjoner fra hele verden – lav på kalorier, mild og forfriskende.',
+    intro:
+      'Kravløs er en hard seltzer med unike og spennende smakskombinasjoner som tar deg med på en smakfull reise verden rundt. Med lavt kaloriinnhold og en forfriskende, mild smak er Kravløs det perfekte valget for enhver anledning.',
+    images: [],
   },
   {
+    slug: 'ukjent',
     title: 'Ukjent',
+    category: 'Konsept og visuell identitet',
     description:
       'En bar designet for å gjøre det lettere å møte nye mennesker, med sosiale arrangementer og et stempelsystem som viser hvilket bord du skal sitte ved.',
+    intro:
+      'I Norge kan det være utfordrende å møte nye mennesker på grunn av en tilbaketrukket kultur. Derfor er Ukjent designet som en bar med fokus på å gjøre det enklere å knytte nye kontakter. Gjennom arrangementer som fremmer sosialt samvær, og et system der gjestene får et stempel som viser hvilket bord de skal sitte ved, skaper Ukjent en inkluderende atmosfære som oppmuntrer folk til å besøke baren alene.',
+    images: [],
   },
   {
+    slug: 'rammer',
     title: 'Rammer',
+    category: 'Redaksjonell design',
     description:
       'Et magasin om psykologi for barn og foreldre, der hver utgave tar for seg et nytt tema på en lettfattelig måte.',
+    intro:
+      'Rammer er et magasin som utforsker psykologiens verden med fokus på barn og foreldre. Hver utgave dykker ned i et nytt og viktig tema, presentert på en forståelig og lettfattelig måte. Magasinet gir foreldre verktøyene de trenger for å skape et trygt og omsorgsfullt hjem for sine barn.',
+    images: [],
   },
   {
+    slug: 'til-overs',
     title: 'Til Overs',
+    category: 'Festival og visuell identitet',
     description:
       'En festival med mat, musikk og foredrag som setter fokus på matsvinn – all maten lages av «uperfekte» råvarer og rester.',
+    intro:
+      'Denne festivalen kombinerer mat, musikk og foredrag med et stort fokus på å redusere matsvinn. All maten som serveres, lages av «uperfekte» råvarer og rester som vanligvis ville blitt kastet. Gjester får også oppskrifter med seg, slik at de kan lage rettene hjemme og bli inspirert til å bruke mat mer bærekraftig.',
+    images: [],
   },
   {
+    slug: 'bakkar-og-berg',
     title: 'Bakkar & Berg',
+    category: 'Nettside og interaksjonsdesign',
     description:
       'En nettside som skal engasjere unge i gårdsbruk, med innblikk i hverdagen til norske bønder og tips om hvordan man kan støtte landbruket.',
+    intro:
+      'Nettsiden Bakkar & Berg har som mål å engasjere flere unge i gårdsbruk. Den gir et innblikk i hverdagen til norske bønder og tilbyr nyttige tips, inspirasjon og råd om hvordan man kan støtte norsk landbruk.',
+    images: [],
   },
 ]

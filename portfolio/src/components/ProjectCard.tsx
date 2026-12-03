@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Project } from '../data/portfolioData'
 
 type ProjectCardProps = {
@@ -6,17 +7,21 @@ type ProjectCardProps = {
 
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="project-card">
+    // Hele kortet er en lenke til prosjektets egen side
+    <Link className="project-card" to={`/prosjekter/${project.slug}`}>
       <div className="project-text">
         <h3>{project.title}</h3>
         <p>{project.description}</p>
+        <span className="project-link">Se prosjektet →</span>
       </div>
-      {project.image ? (
-        <img className="project-image" src={project.image} alt={project.title} />
-      ) : (
-        <div className="project-image placeholder" />
-      )}
-    </article>
+      <div className="project-image-wrapper">
+        {project.image ? (
+          <img className="project-image" src={project.image} alt={project.title} />
+        ) : (
+          <div className="project-image placeholder" />
+        )}
+      </div>
+    </Link>
   )
 }
 

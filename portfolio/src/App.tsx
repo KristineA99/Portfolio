@@ -1,32 +1,16 @@
-import Header from './components/Header'
-import Biography from './components/Biography'
-import EducationSection from './components/EducationSection'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
-import { useRevealOnScroll } from './hooks/useRevealOnScroll'
-import {
-  name,
-  bio,
-  bioImages,
-  education,
-  skillGroups,
-  projects,
-} from './data/portfolioData'
+import { Routes, Route } from 'react-router-dom'
+import HomePage from './pages/HomePage'
+import ProjectPage from './pages/ProjectPage'
 
+// App er nå en "sentralbordoperatør": den ser på adressen og velger hvilken side som vises
 function App() {
-  // Elementene som skal animeres inn når man scroller
-  useRevealOnScroll(
-    '.section h2, .bio-text, .bio-item, .education, .skill-group, .project-card',
-  )
-
   return (
-    <main className="page">
-      <Header name={name} />
-      <Biography text={bio} images={bioImages} />
-      <EducationSection items={education} />
-      <Skills groups={skillGroups} />
-      <Projects items={projects} />
-    </main>
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/prosjekter/:slug" element={<ProjectPage />} />
+      {/* Alle andre adresser sendes til forsiden */}
+      <Route path="*" element={<HomePage />} />
+    </Routes>
   )
 }
 
