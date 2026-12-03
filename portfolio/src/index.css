@@ -30,9 +30,9 @@ body {
 
 /* Sidens "ramme": maks bredde og luft på sidene */
 .page {
-  max-width: 1000px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0 5vw;
 }
 
 h1,
@@ -63,7 +63,7 @@ p {
 }
 
 .header h1 {
-  font-size: 4.5rem;
+  font-size: clamp(5rem, 11vw, 10rem);
   color: var(--name);
 }
 
@@ -75,21 +75,21 @@ p {
 }
 
 .section h2 {
-  font-size: 4rem;
+  font-size: 5.5rem;
   color: var(--heading);
   margin-bottom: 48px;
 }
 
 /* ---------- Biografi ---------- */
-.bio {
+.bio-section {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* tekst til venstre, bilde til høyre */
+  align-items: flex-start;        /* begge kolonnene starter på samme høyde */
   gap: 48px;
 }
 
 .bio-text {
   max-width: 50ch;
-  padding-left: 16px;
 }
 
 .bio-image {
@@ -97,11 +97,6 @@ p {
   height: 360px;
   object-fit: cover;
   flex-shrink: 0;
-  margin-top: -80px; /* løfter bildet opp ved siden av overskriften, som i skissen */
-}
-
-.placeholder {
-  background: var(--placeholder);
 }
 
 /* ---------- Tags (pillene) ---------- */
@@ -191,25 +186,31 @@ p {
   flex-shrink: 0;
 }
 
+html {
+    scroll-snap-type: y proximity;
+  }
+
 /* ---------- Mobil ---------- */
 @media (max-width: 768px) {
   .page {
     padding: 0 20px;
   }
   .header h1 {
-    font-size: 3rem;
+    font-size: 4rem;
   }
   .section {
     padding: 80px 0 60px;
   }
   .section h2 {
-    font-size: 3rem;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--heading);
+  margin-bottom: 48px;
   }
-  .bio {
+  .bio-section {
     flex-direction: column;
   }
   .bio-image {
-    margin-top: 0;
     width: 100%;
   }
   .education {
@@ -222,9 +223,5 @@ p {
   }
   .project-grid {
     grid-template-columns: 1fr;
-  }
-
-  html {
-    scroll-snap-type: y proximity;
   }
 }
