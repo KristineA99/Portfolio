@@ -1,5 +1,5 @@
 import type { Education } from '../data/portfolioData'
-import Tag from './Tag'
+import CourseList from './CourseList'
 
 type EducationSectionProps = {
   items: Education[]
@@ -18,11 +18,7 @@ function EducationSection({ items }: EducationSectionProps) {
                 <h3>{edu.title}</h3>
                 <p>{edu.school}</p>
               </div>
-              <ul className="tag-list">
-                {edu.courses.map((course) => (
-                  <Tag key={course} label={course} />
-                ))}
-              </ul>
+              <CourseList courses={edu.courses} />
             </div>
           </article>
         ))}

@@ -1,11 +1,17 @@
 // Her ligger alt INNHOLDET på siden. Vil du endre tekst, legge til
 // et prosjekt eller en ferdighet, gjør du det her – ikke i komponentene.
 
+export type Course = {
+  name: string
+  description: string // hva du lærte i faget
+  ongoing?: boolean // valgfritt: true hvis du tar faget nå
+}
+
 export type Education = {
   period: string
   title: string
   school: string
-  courses: string[]
+  courses: Course[]
 }
 
 export type SkillGroup = {
@@ -43,15 +49,81 @@ export const education: Education[] = [
     title: 'Informasjonsteknologi (Bachelor)',
     school: 'Oslo Metropolitan University, Oslo',
     courses: [
-      'Databaser',
-      'Operativsystemer',
-      'Datanettverk og skytjenester',
-      'Algoritmer og datastrukturer',
-      'Programmering',
-      'Webprogrammering',
-      'Webapplikasjoner',
-      'Datasikkerhet',
-      'Introduksjon til kunstig intelligens',
+      {
+        name: 'Programmering',
+        description:
+          'Grunnleggende programmering i Java: variabler, løkker, metoder, klasser og objektorientert tankegang.',
+      },
+      {
+        name: 'Webutvikling og inkluderende design',
+        description:
+          'Bygge nettsider med HTML og CSS, og lage løsninger som fungerer for alle, også brukere med nedsatt funksjonsevne (universell utforming).',
+      },
+      {
+        name: 'Webprogrammering',
+        description:
+          'Lage dynamiske nettsider med JavaScript i nettleseren og en Java-backend (Spring Boot) som kobles mot en database.',
+      },
+      {
+        name: 'Webapplikasjoner',
+        description:
+          'Fullstack-applikasjoner med ASP.NET Core (C#, MVC, Entity Framework) i backend og React med TypeScript i frontend, med REST-API, validering, testing og JWT-innlogging.',
+      },
+      {
+        name: 'Databaser',
+        description:
+          'Datamodellering med ER-diagrammer, normalisering og SQL i MySQL: lage tabeller, skrive spørringer og koble sammen data.',
+      },
+      {
+        name: 'Algoritmer og datastrukturer',
+        description:
+          'Lister, trær, hashtabeller og sortering, og hvordan man vurderer hvor effektiv en løsning er.',
+      },
+      {
+        name: 'Systemutvikling',
+        description:
+          'Hvordan programvare utvikles i team: kravarbeid, modellering og smidige metoder som Scrum og Kanban.',
+      },
+      {
+        name: 'Menneske-maskin-interaksjon',
+        description:
+          'Brukersentrert design: brukertesting, evaluering av grensesnitt og hvordan mennesker faktisk bruker teknologi.',
+      },
+      {
+        name: 'Interaksjonsdesign og prototyping',
+        description:
+          'Fra idé til klikkbar prototype i Figma, med testing og forbedring underveis.',
+      },
+      {
+        name: 'Datanettverk og skytjenester',
+        description:
+          'Hvordan internett fungerer, fra protokoller som TCP/IP og HTTP til nettverksprogrammering og skytjenester.',
+      },
+      {
+        name: 'Operativsystemer',
+        description:
+          'Hva som skjer under panseret: prosesser, minne og filsystem, og å jobbe i Linux-terminalen med shell-script.',
+      },
+      {
+        name: 'Praktisk IT-prosjekt',
+        description:
+          'Et reelt prosjekt i team fra start til slutt, med planlegging, utvikling og leveranse.',
+      },
+      {
+        name: 'Internet of Things',
+        description:
+          'Programmere små enheter med sensorer og koble dem til nettet.',
+      },
+      {
+        name: 'Datasikkerhet',
+        description:
+          'Programmere små enheter med sensorer og koble dem til nettet.',
+      },
+      {
+        name: 'Introduksjon til kunstig intelligens',
+        description:
+          'Programmere små enheter med sensorer og koble dem til nettet.',
+      },
     ],
   },
   {
@@ -59,13 +131,51 @@ export const education: Education[] = [
     title: 'Grafisk Design (Bachelor)',
     school: 'Westerdals, Oslo',
     courses: [
-      'Visuell identitet',
-      'Historiefortellende design',
-      'Interaksjonsdesign',
-      'Tjenestedesign',
-      'Designkritikk',
-      'Design for fremtiden',
-      'Animasjon',
+      {
+        name: 'Visuell identitet',
+        description:
+          'Utvikle helhetlige visuelle profiler med logo, farger, typografi og designsystem.',
+      },
+      {
+        name: 'Interaksjonsdesign',
+        description:
+          'Designe digitale grensesnitt med fokus på brukerflyt og hvordan brukeren samhandler med løsningen.',
+      },
+      {
+        name: 'Tjenestedesign',
+        description:
+          'Kartlegge og forbedre hele brukerreisen i en tjeneste, med metoder som intervjuer og customer journey.',
+      },
+      {
+        name: 'Historiefortellende design',
+        description:
+          'Bruke design til å fortelle historier og formidle et budskap på en engasjerende måte.',
+      },
+      {
+        name: 'Redaksjonell design',
+        description:
+          'Layout, typografi og grid i magasiner og publikasjoner.',
+      },
+      {
+        name: 'Animasjon',
+        description:
+          'Grunnleggende prinsipper for animasjon og bevegelse i digitale medier.',
+      },
+      {
+        name: 'Designkritikk',
+        description:
+          'Analysere, gi og ta imot konstruktiv kritikk på design, og begrunne valgene mine.',
+      },
+      {
+        name: 'Design for fremtiden',
+        description:
+          'Bærekraftig design og hvordan designere kan bidra til å løse framtidens utfordringer.',
+      },
+      {
+        name: 'Bacheloroppgave',
+        description:
+          'Et selvstendig designprosjekt fra research til ferdig konsept, dokumentert i en akademisk rapport.',
+      },
     ],
   },
 ]

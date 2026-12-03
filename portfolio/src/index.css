@@ -201,32 +201,103 @@ p {
   border-radius: 999px; /* gjør hjørnene helt runde */
 }
 
+/* ---------- Fag (klikkbare piller med infoboks) ---------- */
+.course-tag {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: transparent;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer; /* viser en "hånd" så man skjønner at den kan klikkes */
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Valgt fag (og fag musa er over): fylt pille */
+.course-tag:hover,
+.course-tag.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* Synlig ramme når man navigerer med tastatur (Tab) */
+.course-tag:focus-visible {
+  outline: 2px solid var(--name);
+  outline-offset: 2px;
+}
+
+.course-ongoing {
+  opacity: 0.7;
+}
+
+.course-info {
+  margin-top: 16px;
+  max-width: 60ch;
+  padding: 12px 16px;
+  border-left: 2px solid var(--text);
+  animation: course-info-in 0.3s ease-out;
+}
+
+.course-info h4 {
+  margin: 0 0 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.course-info p {
+  font-size: 0.85rem;
+}
+
+@keyframes course-info-in {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 /* ---------- Utdanning ---------- */
+
 .education-list {
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  gap: 56px;
 }
 
+/* Alt i én kolonne, på linje med overskriften: dato, tittel og fag under hverandre */
 .education {
-  display: grid;
-  grid-template-columns: 130px 1fr; /* to kolonner: dato | innhold */
-  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .education-period {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  font-style: italic;
 }
 
 .education-heading {
   display: flex;
-  gap: 48px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  align-items: baseline; /* tittel og skole står på samme skriftlinje */
+  justify-content: space-between; /* tittel til venstre, skole helt til høyre */
+  gap: 8px 40px;
+  margin-bottom: 14px;
 }
 
 .education-heading h3 {
-  font-weight: 400;
-  min-width: 260px;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.education-heading p {
+  font-size: 1.35rem;
 }
 
 /* ---------- Ferdigheter ---------- */
@@ -286,14 +357,7 @@ p {
     font-size: 3.5rem;
     margin-bottom: 40px;
   }
-  .education {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .education-heading {
-    flex-direction: column;
-    gap: 4px;
-  }
+
   .project-grid {
     grid-template-columns: 1fr;
   }
