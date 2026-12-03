@@ -14,7 +14,7 @@ function Biography({ text, images }: BiographyProps) {
     <section className="section bio-section" id="biografi">
       {/* Venstre kolonne: overskrift og tekst stablet oppå hverandre */}
       <div className="bio-left">
-        <h2>Biografi</h2>
+        <h2>Dette er meg</h2>
         <p className="bio-text">{text}</p>
       </div>
 

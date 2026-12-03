@@ -28,13 +28,13 @@ export const bio =
 // Legg bildene i public/images og skriv stien her, f.eks. '/images/strikking.jpg'.
 // Mangler et bilde, vises en grå boks i stedet.
 export const bioImages: string[] = [
-  '/images/fjell.jpg',
+  '/images/sara.png',
   '/images/høns.jpg',
   '/images/spill.jpg',
-  '/images/epletre.JPG',
-  '/images/bading.jpg',
+  '/images/mario.png',
+  '/images/strikk.jpg',
   '/images/bingo.jpg',
-  '/images/meg.jpg',
+  '/images/sy.png',
 ]
 
 export const education: Education[] = [
