@@ -22,9 +22,20 @@ export type Project = {
 export const name = 'Kristine Aga'
 
 export const bio =
-  'Jeg er en designer og utvikler med bakgrunn i grafisk design fra Westerdals, og studerer nå informasjonsteknologi ved OsloMet. Jeg liker å kombinere visuell formgivning med programmering for å lage løsninger som både ser bra ut og fungerer godt.'
+  'En bonde i byn som har lært seg design fra westerdals og programering fra Oslomet. Jeg er nyutdannet og ser etter en jobb innen fullstack-utvikling (også åpen for frontend- og backend- utvikling)!'
 
-export const bioImage: string | undefined = undefined // f.eks. '/images/meg.jpg'
+// Bildene til bildeveggen i biografien (maks 7).
+// Legg bildene i public/images og skriv stien her, f.eks. '/images/strikking.jpg'.
+// Mangler et bilde, vises en grå boks i stedet.
+export const bioImages: string[] = [
+  '/images/fjell.jpg',
+  '/images/høns.jpg',
+  '/images/spill.jpg',
+  '/images/epletre.JPG',
+  '/images/bading.jpg',
+  '/images/bingo.jpg',
+  '/images/meg.jpg',
+]
 
 export const education: Education[] = [
   {
