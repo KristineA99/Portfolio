@@ -3,8 +3,7 @@ import Biography from './components/Biography'
 import EducationSection from './components/EducationSection'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
-import { useSectionSnap } from './hooks/useSectionSnap'
-
+import { useRevealOnScroll } from './hooks/useRevealOnScroll'
 import {
   name,
   bio,
@@ -15,7 +14,11 @@ import {
 } from './data/portfolioData'
 
 function App() {
-  useSectionSnap('.header, .section')
+  // Elementene som skal animeres inn når man scroller
+  useRevealOnScroll(
+    '.section h2, .bio-text, .bio-image, .education, .skill-group, .project-card',
+  )
+
   return (
     <main className="page">
       <Header name={name} />
