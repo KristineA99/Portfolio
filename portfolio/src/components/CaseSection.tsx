@@ -42,7 +42,12 @@ function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
                 className={`case-images ${section.layout === 'grid' ? 'grid' : ''} ${section.fit === 'contain' ? 'contain' : ''}`}
             >
             {section.images.map((src, i) => (
-              <img key={src} src={src} alt={`${title}: ${section.title}, bilde ${i + 1}`} />
+                <img
+                    key={src}
+                    src={src}
+                    alt={`${title}: ${section.title}, bilde ${i + 1}`}
+                    style={section.aspect ? { aspectRatio: section.aspect } : undefined}
+                />
             ))}
           </div>
         )}

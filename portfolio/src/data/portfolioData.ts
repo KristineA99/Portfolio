@@ -26,6 +26,7 @@ export type Section = {
   images?: string[]
   layout?: 'stack' | 'grid' // stack = under hverandre (standard), grid = to kolonner
   fit?: 'cover' | 'contain' // cover = fyller rammen (standard), contain = hele bildet på hvit bakgrunn
+  aspect?: string // rammeform, f.eks. '3 / 4' (stående), '1 / 1' (kvadrat) eller '16 / 9' (liggende)
   spin?: string[] // snurrebilde i denne delen
   video?: string // film, f.eks. '/videos/kravlos.mp4'
   videoAutoplay?: boolean // true = spilles av automatisk uten lyd (som en GIF)
@@ -259,7 +260,7 @@ export const projects: Project[] = [
       {
         title: 'Utfordringen',
         text: 'Hvordan skille seg ut i en hylle full av like bokser? Kravløs skulle være en uformell og leken drikk – uten krav – med en emballasje som føles like naturlig på et vorspiel som til middag.',
-        images: ['/images/prosjekter/kravlos/Meg_flaske1.webp'],
+        images: ['/images/prosjekter/kravlos/Meg_flaske1-kopi.webp'],
       },
       // Logo og symbol
       {
@@ -359,13 +360,17 @@ export const projects: Project[] = [
       {
         title: 'Utfordringen',
         text: 'Hvordan klare å skape en bar som har som mål å gjøre det enklere å møte nye mennesker, i en kultur som er kjent for å være tilbaketrukket og skeptisk til å snakke med fremmede?',
-        images: ['/images/prosjekter/ukjent/Sosialbingo1.webp','/images/prosjekter/ukjent/Sosialbingo2.webp']
+        layout: 'grid',
+        aspect: '3 / 4',
+        images: [
+          '/images/prosjekter/ukjent/Sosialbingo1.webp',
+          '/images/prosjekter/ukjent/Sosialbingo2.webp'
+        ]
       },
       // Logo og symbol
       {
-        title: 'Logo og symbol',
+        title: 'Logo',
         text: 'Logoen viser hvordan man starter som ukjent og ender som kjent. Dette vises ved at U-en står alene og at KJENT er koblet sammen.',
-        layout: 'grid',
         fit: 'contain',
         images: ['/images/prosjekter/ukjent/Logo.webp'],
       },
@@ -398,8 +403,8 @@ export const projects: Project[] = [
         layout: 'grid',
         images: [
           '/images/prosjekter/ukjent/Stempel.jpg',
-          '/images/prosjekter/ukjent/Telefon.jpg',
-          '/images/prosjekter/ukjent/Mac.jpg',
+          '/images/prosjekter/ukjent/Telefon.webp',
+          '/images/prosjekter/ukjent/Mac.webp',
           '/images/prosjekter/ukjent/Kort1.jpg',
         ],
       },
