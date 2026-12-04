@@ -45,7 +45,7 @@ export const bioImages: string[] = [
   '/images/mario.png',
   '/images/strikk.jpg',
   '/images/bingo.jpg',
-  '/images/tur.png',
+  '/images/tur.jpg',
 ]
 
 export const education: Education[] = [
@@ -221,7 +221,7 @@ export const projects: Project[] = [
       '/images/prosjekter/kravlos/1-kopi.jpg'
     ],
         spin: Array.from(
-      { length: 24 },
+      { length: 8 },
       (_, i) => `/images/prosjekter/kravlos/snurr/${String(i + 1).padStart(2, '0')}.jpg`,
     ),
   },
