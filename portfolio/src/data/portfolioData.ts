@@ -68,7 +68,7 @@ export const bioImages: string[] = [
   '/images/meg.jpg',
   '/images/høns.jpg',
   '/images/spill.jpg',
-  '/images/mario.png',
+  '/images/mario.webp',
   '/images/strikk.jpg',
   '/images/bingo.jpg',
   '/images/tur.jpg',
@@ -364,7 +364,7 @@ export const projects: Project[] = [
       // Logo og symbol
       {
         title: 'Logo og symbol',
-        text: '....',
+        text: 'Logoen viser hvordan man starter som ukjent og ender som kjent. Dette vises ved at U-en står alene og at KJENT er koblet sammen.',
         layout: 'grid',
         fit: 'contain',
         images: ['/images/prosjekter/ukjent/Logo.webp'],

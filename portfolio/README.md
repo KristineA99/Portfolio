@@ -1,3 +1,12 @@
+
+
+Legge til bilder:
+1. komprimer dem
+2. kjør npm run optimize-images
+
+
+
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
