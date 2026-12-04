@@ -27,6 +27,16 @@ function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
 
         {section.showFlavors && flavors && <FlavorPicker flavors={flavors} />}
 
+
+        {section.video &&
+          (section.videoAutoplay ? (
+            // Spilles av automatisk, uten lyd, i loop – som en GIF
+            <video className="case-video" src={section.video} autoPlay muted loop playsInline />
+          ) : (
+            // Vanlig film med play-knapp og kontroller
+            <video className="case-video" src={section.video} controls preload="metadata" />
+          ))}
+
         {section.images && section.images.length > 0 && (
             <div
                 className={`case-images ${section.layout === 'grid' ? 'grid' : ''} ${section.fit === 'contain' ? 'contain' : ''}`}

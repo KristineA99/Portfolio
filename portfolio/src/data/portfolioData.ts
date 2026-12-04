@@ -27,15 +27,17 @@ export type Section = {
   layout?: 'stack' | 'grid' // stack = under hverandre (standard), grid = to kolonner
   fit?: 'cover' | 'contain' // cover = fyller rammen (standard), contain = hele bildet på hvit bakgrunn
   spin?: string[] // snurrebilde i denne delen
+  video?: string // film, f.eks. '/videos/kravlos.mp4'
+  videoAutoplay?: boolean // true = spilles av automatisk uten lyd (som en GIF)
   showFlavors?: boolean // vis smaksvelgeren i denne delen
 }
 
 // En smak (brukes bare av Kravløs)
 export type Flavor = {
   name: string
-  description: string
+  description?: string // brukes ikke lenger, kan slettes
   color: string // hovedfarge, f.eks. '#e30613'
-  tint: string // lys bakgrunnsfarge
+  tint?: string // brukes ikke lenger, kan slettes
   logo: string
   bottles: string
   label: string
@@ -232,7 +234,11 @@ export const skillGroups: SkillGroup[] = [
   },
 ]
 
+// ------------- Oppsett til prosjektsidenen ------------- //
+
 export const projects: Project[] = [
+
+  // ------------- Kravløs ------------- //
     {
     slug: 'kravlos',
     title: 'Kravløs',
@@ -241,7 +247,7 @@ export const projects: Project[] = [
       'Emballasje og identitet for en hard seltzer med smakskombinasjoner fra hele verden – lav på kalorier, mild og forfriskende.',
     intro:
       'Kravløs er en hard seltzer med unike og spennende smakskombinasjoner som tar deg med på en smakfull reise verden rundt. Med lavt kaloriinnhold og en forfriskende, mild smak er Kravløs det perfekte valget for enhver anledning.',
-    image: '/images/prosjekter/kravlos/Logo.webp',
+    image: '/images/prosjekter/kravlos/Flaske1.webp',
     facts: [
       { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
       { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
@@ -253,7 +259,7 @@ export const projects: Project[] = [
       {
         title: 'Utfordringen',
         text: 'Hvordan skille seg ut i en hylle full av like bokser? Kravløs skulle være en uformell og leken drikk – uten krav – med en emballasje som føles like naturlig på et vorspiel som til middag.',
-        images: ['/images/prosjekter/kravlos/flaske.webp'],
+        images: ['/images/prosjekter/kravlos/Meg_flaske1.webp'],
       },
       // Logo og symbol
       {
@@ -332,6 +338,7 @@ export const projects: Project[] = [
     ],
   },
 
+  // ------------- Ukjent ------------- //
   {
     slug: 'ukjent',
     title: 'Ukjent',
@@ -340,18 +347,70 @@ export const projects: Project[] = [
       'En bar designet for å gjøre det lettere å møte nye mennesker, med sosiale arrangementer og et stempelsystem som viser hvilket bord du skal sitte ved.',
     intro:
       'I Norge kan det være utfordrende å møte nye mennesker på grunn av en tilbaketrukket kultur. Derfor er Ukjent designet som en bar med fokus på å gjøre det enklere å knytte nye kontakter. Gjennom arrangementer som fremmer sosialt samvær, og et system der gjestene får et stempel som viser hvilket bord de skal sitte ved, skaper Ukjent en inkluderende atmosfære som oppmuntrer folk til å besøke baren alene.',
-    images: [],
+    image: '/images/prosjekter/ukjent/Skjerm1.webp',
+    facts: [
+      { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
+      { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
+      { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
+      { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
+    ],
+    sections: [
+      // Utfordring/mål med prosjektet.
+      {
+        title: 'Utfordringen',
+        text: 'Hvordan klare å skape en bar som har som mål å gjøre det enklere å møte nye mennesker, i en kultur som er kjent for å være tilbaketrukket og skeptisk til å snakke med fremmede?',
+        images: ['/images/prosjekter/ukjent/Sosialbingo1.webp','/images/prosjekter/ukjent/Sosialbingo2.webp']
+      },
+      // Logo og symbol
+      {
+        title: 'Logo og symbol',
+        text: '....',
+        layout: 'grid',
+        fit: 'contain',
+        images: ['/images/prosjekter/ukjent/Logo.webp'],
+      },
+      // Mønster
+      {
+        title: 'Mønster',
+        text: 'Mønsteret illustrerer hvordan mennesker beveger seg rundt i rommet. Det er inspirert av hvordan folk beveger seg i barer og på utesteder, og hvordan de finner hverandre og knytter nye kontakter.',
+        video: '/images/prosjekter/ukjent/Film.mp4',
+        videoAutoplay: true,
+      },
+
+      // Drikkemeny
+      {
+        title: 'Drikkemeny',
+        text: 'Drikkemenyen er designet for å gi en unik opplevelse, med enkelte og kreative drikker som reflekterer baren sin kultur.',
+        layout: 'grid',
+        images: [
+          '/images/prosjekter/ukjent/1.webp',
+          '/images/prosjekter/ukjent/2.webp',
+          '/images/prosjekter/ukjent/3.webp',
+          '/images/prosjekter/ukjent/4.webp',
+          '/images/prosjekter/ukjent/5.webp',
+        ],
+      },
+
+      // Emballasje og trykksaker
+      {
+        title: 'Emballasje og trykksaker',
+        text: 'Mønsteret går igjen på esken, handlenettet og visittkortene, i én farge for å holde det enkelt og rimelig å trykke.',
+        layout: 'grid',
+        images: [
+          '/images/prosjekter/ukjent/Stempel.jpg',
+          '/images/prosjekter/ukjent/Telefon.jpg',
+          '/images/prosjekter/ukjent/Mac.jpg',
+          '/images/prosjekter/ukjent/Kort1.jpg',
+        ],
+      },
+      {
+        title: 'Refleksjon',
+        text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
+      },
+    ],
   },
-  {
-    slug: 'rammer',
-    title: 'Rammer',
-    category: 'Redaksjonell design',
-    description:
-      'Et magasin om psykologi for barn og foreldre, der hver utgave tar for seg et nytt tema på en lettfattelig måte.',
-    intro:
-      'Rammer er et magasin som utforsker psykologiens verden med fokus på barn og foreldre. Hver utgave dykker ned i et nytt og viktig tema, presentert på en forståelig og lettfattelig måte. Magasinet gir foreldre verktøyene de trenger for å skape et trygt og omsorgsfullt hjem for sine barn.',
-    images: [],
-  },
+
+  // ------------- Til Overs ------------- //
   {
     slug: 'til-overs',
     title: 'Til Overs',
@@ -362,14 +421,16 @@ export const projects: Project[] = [
       'Denne festivalen kombinerer mat, musikk og foredrag med et stort fokus på å redusere matsvinn. All maten som serveres, lages av «uperfekte» råvarer og rester som vanligvis ville blitt kastet. Gjester får også oppskrifter med seg, slik at de kan lage rettene hjemme og bli inspirert til å bruke mat mer bærekraftig.',
     images: [],
   },
+
+  // ------------- Monster Munch ------------- //
   {
-    slug: 'bakkar-og-berg',
-    title: 'Bakkar & Berg',
-    category: 'Nettside og interaksjonsdesign',
+    slug: 'monster_munch',
+    title: 'Monster Munch',
+    category: 'Programmering og spilldesign',
     description:
-      'En nettside som skal engasjere unge i gårdsbruk, med innblikk i hverdagen til norske bønder og tips om hvordan man kan støtte landbruket.',
+      '"Munch your way to an A." Et spill som skal hjelpe studenter med å lære seg pensum.',
     intro:
-      'Nettsiden Bakkar & Berg har som mål å engasjere flere unge i gårdsbruk. Den gir et innblikk i hverdagen til norske bønder og tilbyr nyttige tips, inspirasjon og råd om hvordan man kan støtte norsk landbruk.',
+      'Monster Munch er et spill som skal hjelpe studenter med å lære seg pensum. Spillet er designet for å gjøre læringen mer engasjerende og effektiv.',
     images: [],
   },
 ]

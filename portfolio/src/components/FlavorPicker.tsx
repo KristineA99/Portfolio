@@ -6,17 +6,13 @@ type FlavorPickerProps = {
   flavors: Flavor[]
 }
 
-// Knapper for hver smak. Valgt smak bestemmer farge, logo, flasker og etikett.
+// Knapper for hver smak. Valgt smak viser logo, flasker og etikett.
 function FlavorPicker({ flavors }: FlavorPickerProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const flavor = flavors[activeIndex]
 
   return (
-    // CSS-variablene --flavor og --flavor-tint får fargene til den valgte smaken
-    <div
-      className="flavor-picker"
-      style={{ '--flavor': flavor.color, '--flavor-tint': flavor.tint } as CSSProperties}
-    >
+    <div className="flavor-picker">
       <div className="flavor-tabs" role="tablist" aria-label="Velg smak">
         {flavors.map((f, i) => (
           <button
@@ -25,6 +21,8 @@ function FlavorPicker({ flavors }: FlavorPickerProps) {
             role="tab"
             aria-selected={i === activeIndex}
             className={`flavor-tab ${i === activeIndex ? 'active' : ''}`}
+            // Hver knapp har sin egen farge, uavhengig av hvilken smak som er valgt
+            style={{ '--tab-color': f.color } as CSSProperties}
             onClick={() => setActiveIndex(i)}
           >
             {f.name}
@@ -34,11 +32,8 @@ function FlavorPicker({ flavors }: FlavorPickerProps) {
 
       {/* key gjør at React tegner panelet på nytt ved bytte, så animasjonen spilles av */}
       <div className="flavor-panel" role="tabpanel" key={flavor.name}>
-        <div className="flavor-info">
-          <img className="flavor-logo" src={flavor.logo} alt={`Kravløs-logo, ${flavor.name}`} />
-          <p>{flavor.description}</p>
-        </div>
         <img className="flavor-bottles" src={flavor.bottles} alt={`Flasker, ${flavor.name}`} />
+        <img className="flavor-logo" src={flavor.logo} alt={`Kravløs-logo, ${flavor.name}`} />
         <img className="flavor-label" src={flavor.label} alt={`Etikett, ${flavor.name}`} />
       </div>
     </div>

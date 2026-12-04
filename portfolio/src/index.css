@@ -33,7 +33,7 @@ body {
 
 /* Sidens "ramme": maks bredde og luft på sidene */
 .page {
-  max-width: 1400px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 5vw;
 }
@@ -511,8 +511,16 @@ p {
 /* Grafikk (logoer o.l.): hvit ramme, hele bildet vises */
 .case-images.contain img {
   object-fit: contain;
-  background: #ffffff;
-  padding: 32px;
+  padding: 16px;
+}
+
+/* Film */
+.case-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000;
 }
 
 /* ---------- Smaksvelger ---------- */
@@ -520,9 +528,10 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 40px;
 }
 
+/* Hver knapp bruker sin egen farge (--tab-color), satt i FlavorPicker.tsx */
 .flavor-tab {
   font: inherit;
   font-size: 0.9rem;
@@ -532,20 +541,15 @@ p {
   border: 1px solid var(--border);
   border-radius: 999px;
   cursor: pointer;
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease;
 }
 
 .flavor-tab:hover {
-  border-color: var(--flavor);
-  color: var(--flavor);
+  border-color: var(--tab-color);
 }
 
 .flavor-tab.active {
-  background: var(--flavor);
-  border-color: var(--flavor);
+  background: var(--tab-color);
+  border-color: var(--tab-color);
   color: #fff;
 }
 
@@ -554,15 +558,20 @@ p {
   outline-offset: 2px;
 }
 
+/* Flasker til venstre, logo til høyre, etiketten under over hele bredden */
 .flavor-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px 32px;
   align-items: center;
-  padding: 48px;
-  background: var(--flavor-tint);
-  transition: background 0.4s ease;
   animation: flavor-in 0.5s ease-out;
+}
+
+.flavor-bottles {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
 }
 
 .flavor-logo {
@@ -570,19 +579,6 @@ p {
   width: 100%;
 }
 
-.flavor-info p {
-  margin-top: 24px;
-  max-width: 34ch;
-}
-
-.flavor-bottles {
-  display: block;
-  width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-}
-
-/* Etiketten strekker seg over begge kolonnene */
 .flavor-label {
   grid-column: 1 / -1;
   display: block;
@@ -613,10 +609,11 @@ p {
 
 .scrubber-stage img {
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain; /* hele flaska synes, ingenting klippes bort */
-  background: #ffffff;
+  height: min(75vh, 720px); /* stor, men aldri høyere enn skjermen */
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto; /* midtstilt */
+  object-fit: contain;
   pointer-events: none;
 }
 
@@ -688,20 +685,22 @@ p {
   .project-grid {
     grid-template-columns: 1fr;
   }
-    .project-title {
+  
+  .project-title {
     font-size: 3.5rem;
   }
   .project-gallery {
     grid-template-columns: 1fr;
   }
+  
   .case-section {
     grid-template-columns: 1fr;
     gap: 24px;
     margin-top: 80px;
   }
+  
   .flavor-panel {
     grid-template-columns: 1fr;
-    padding: 24px;
   }
 
   .next-project-title {
