@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/portfolioData'
-import ImageScrubber from '../components/ImageScrubber'
+import CaseSection from '../components/CaseSection'
 
 function ProjectPage() {
   // Henter "slug" fra adressen, f.eks. "kravlos" fra /prosjekter/kravlos
@@ -45,6 +45,18 @@ function ProjectPage() {
         <p className="project-intro">{project.intro}</p>
       </header>
 
+      {/* Faktaboks, hvis prosjektet har en */}
+      {project.facts && project.facts.length > 0 && (
+        <dl className="project-facts">
+          {project.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       {/* Hovedbilde */}
       {project.image ? (
         <img className="project-cover" src={project.image} alt={project.title} />
@@ -52,13 +64,19 @@ function ProjectPage() {
         <div className="project-cover placeholder" />
       )}
 
-      {/* Snurrebilde, hvis prosjektet har et */}
-      {project.spin && project.spin.length > 0 && (
-        <ImageScrubber frames={project.spin} alt={project.title} />
-      )}
+      {/* Delene av prosjektet (idé, logo, mønster ...) */}
+      {project.sections?.map((section, i) => (
+        <CaseSection
+          key={section.title}
+          section={section}
+          number={i + 1}
+          title={project.title}
+          flavors={project.flavors}
+        />
+      ))}
 
-      {/* Flere bilder, hvis prosjektet har noen */}
-      {project.images && project.images.length > 0 && (
+      {/* Prosjekter uten deler viser bare bildene i et rutenett */}
+      {!project.sections && project.images && project.images.length > 0 && (
         <div className="project-gallery">
           {project.images.map((src, i) => (
             <img key={src} src={src} alt={`${project.title}, bilde ${i + 2}`} />

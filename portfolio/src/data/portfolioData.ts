@@ -19,6 +19,28 @@ export type SkillGroup = {
   skills: string[]
 }
 
+// En del av prosjektsiden, f.eks. "Logo" eller "Mønster"
+export type Section = {
+  title: string
+  text: string
+  images?: string[]
+  layout?: 'stack' | 'grid' // stack = under hverandre (standard), grid = to kolonner
+  fit?: 'cover' | 'contain' // cover = fyller rammen (standard), contain = hele bildet på hvit bakgrunn
+  spin?: string[] // snurrebilde i denne delen
+  showFlavors?: boolean // vis smaksvelgeren i denne delen
+}
+
+// En smak (brukes bare av Kravløs)
+export type Flavor = {
+  name: string
+  description: string
+  color: string // hovedfarge, f.eks. '#e30613'
+  tint: string // lys bakgrunnsfarge
+  logo: string
+  bottles: string
+  label: string
+}
+
 export type Project = {
   slug: string // brukes i lenken, f.eks. /prosjekter/kravlos (små bokstaver, ingen æøå eller mellomrom)
   title: string
@@ -26,8 +48,10 @@ export type Project = {
   description: string // kort tekst som vises på forsiden
   intro: string // lengre tekst som vises på prosjektsiden
   image?: string // forsidebilde, f.eks. '/images/prosjekter/kravlos/forside.jpg'
-  images?: string[] // flere bilder som vises på prosjektsiden
-  spin?: string[] // valgfritt: bilder som byttes når man beveger musa (f.eks. en flaske som snurrer)
+  images?: string[] // brukes bare hvis prosjektet ikke har sections
+  facts?: { label: string; value: string }[] // faktaboks øverst
+  sections?: Section[] // delene av prosjektsiden
+  flavors?: Flavor[] // smakene (bare Kravløs)
 }
 
 export const name = 'Kristine Aga'
@@ -209,7 +233,7 @@ export const skillGroups: SkillGroup[] = [
 ]
 
 export const projects: Project[] = [
-  {
+    {
     slug: 'kravlos',
     title: 'Kravløs',
     category: 'Emballasjedesign og visuell identitet',
@@ -217,14 +241,97 @@ export const projects: Project[] = [
       'Emballasje og identitet for en hard seltzer med smakskombinasjoner fra hele verden – lav på kalorier, mild og forfriskende.',
     intro:
       'Kravløs er en hard seltzer med unike og spennende smakskombinasjoner som tar deg med på en smakfull reise verden rundt. Med lavt kaloriinnhold og en forfriskende, mild smak er Kravløs det perfekte valget for enhver anledning.',
-    images: [
-      '/images/prosjekter/kravlos/1-kopi.jpg'
+    image: '/images/prosjekter/kravlos/Logo.webp',
+    facts: [
+      { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
+      { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
+      { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
+      { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
     ],
+    sections: [
+      // Utfordring/mål med prosjektet.
+      {
+        title: 'Utfordringen',
+        text: 'Hvordan skille seg ut i en hylle full av like bokser? Kravløs skulle være en uformell og leken drikk – uten krav – med en emballasje som føles like naturlig på et vorspiel som til middag.',
+        images: ['/images/prosjekter/kravlos/flaske.webp'],
+      },
+      // Logo og symbol
+      {
+        title: 'Logo og symbol',
+        text: 'Logoen er en enkel ordlogo. Ø-en er løftet ut som et eget symbol, som kan stå alene på eske, korker og sosiale medier.',
+        layout: 'grid',
+        fit: 'contain',
+        images: ['/images/prosjekter/kravlos/Logo.webp', '/images/prosjekter/kravlos/Symbol.webp'],
+      },
+      // Mønster
+      {
+        title: 'Mønster',
+        text: 'Mønsteret er inspirert av boblene i drikken. Den illuterer den lette og forfriskende følelsen av å drikke en Kravløs, samtidig som det gir et tydelig visuelt uttrykk som skiller seg ut i hylla og viser hvilke smak det er.',
+        images: ['/images/prosjekter/kravlos/Monster.webp'],
+      },
+      // Bla mellom de tre smakene. 
+      {
+        title: 'Tre smaker',
+        text: 'Ett mønster, tre farger – én for hver smak. Slik henger serien sammen, samtidig som det er lett å se forskjell på smakene. Velg en smak for å se logo, flasker og etikett.',
+        showFlavors: true,
+      },
+      // Flasken som snurrer
+      {
+        title: 'Flasken',
+        text: 'Etiketten er laget for å fungere hele veien rundt flasken. Beveg musa over bildet for å snurre den.',
         spin: Array.from(
-      { length: 8 },
-      (_, i) => `/images/prosjekter/kravlos/snurr/${String(i + 1).padStart(2, '0')}.jpg`,
-    ),
+          { length: 8 },
+          (_, i) => `/images/prosjekter/kravlos/snurr/${String(i + 1).padStart(2, '0')}.jpg`,
+        ),
+      },
+      // Emballasje og trykksaker
+      {
+        title: 'Emballasje og trykksaker',
+        text: 'Mønsteret går igjen på esken, handlenettet og visittkortene, i én farge for å holde det enkelt og rimelig å trykke.',
+        layout: 'grid',
+        images: [
+          '/images/prosjekter/kravlos/Boks.webp',
+          '/images/prosjekter/kravlos/Veske.webp',
+          '/images/prosjekter/kravlos/Visittkort1.webp',
+          '/images/prosjekter/kravlos/Visittkort3.webp',
+        ],
+      },
+      {
+        title: 'Refleksjon',
+        text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
+      },
+    ],
+    flavors: [
+      {
+        name: 'Grapefrukt & tranebær',
+        description: 'Frisk og syrlig, med en rød farge som spiller på tranebær.',
+        color: '#d7192a',
+        tint: '#fbe3e1',
+        logo: '/images/prosjekter/kravlos/smak/rod/Logo_rod.webp',
+        bottles: '/images/prosjekter/kravlos/smak/rod/Flaske_tegning_rod.webp',
+        label: '/images/prosjekter/kravlos/smak/rod/Etikett_rod.webp',
+      },
+      {
+        name: 'Blodappelsin & pepper',
+        description: 'Søt sitrus med et lite stikk av pepper, i en varm oransje.',
+        color: '#e1761c',
+        tint: '#fdebd8',
+        logo: '/images/prosjekter/kravlos/smak/orange/Logo_orange.webp',
+        bottles: '/images/prosjekter/kravlos/smak/orange/Flaske_tegning_orange.webp',
+        label: '/images/prosjekter/kravlos/smak/orange/Etikett_orange.webp',
+      },
+      {
+        name: 'Eple, rips & sitron',
+        description: 'Den friskeste i serien, med en grønn farge som minner om eple.',
+        color: '#2f8a34',
+        tint: '#e3f1dd',
+        logo: '/images/prosjekter/kravlos/smak/gron/Logo_gron.webp',
+        bottles: '/images/prosjekter/kravlos/smak/gron/Flaske_tegning_gron.webp',
+        label: '/images/prosjekter/kravlos/smak/gron/Etikett_gron.webp',
+      },
+    ],
   },
+
   {
     slug: 'ukjent',
     title: 'Ukjent',

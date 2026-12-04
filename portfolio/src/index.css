@@ -431,6 +431,175 @@ p {
   object-fit: cover;
 }
 
+/* Faktaboks */
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  margin: 0 0 64px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-facts dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.project-facts dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Delene av prosjektet: tekst til venstre, bilder til høyre */
+.case-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 64px;
+  margin-top: 140px;
+}
+
+.case-label {
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.case-text h2 {
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--heading);
+  margin-bottom: 20px;
+}
+
+.case-text p:last-child {
+  max-width: 40ch;
+}
+
+.case-media {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.case-images {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.case-images.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Faste rammer: alle bildene får samme form og beskjæres litt om nødvendig */
+.case-images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1; /* ett bilde alene: bredt */
+  object-fit: cover;
+}
+
+.case-images.grid img {
+  aspect-ratio: 4 / 3; /* to og to: litt høyere */
+}
+
+/* Grafikk (logoer o.l.): hvit ramme, hele bildet vises */
+.case-images.contain img {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 32px;
+}
+
+/* ---------- Smaksvelger ---------- */
+.flavor-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.flavor-tab {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: transparent;
+  padding: 8px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.flavor-tab:hover {
+  border-color: var(--flavor);
+  color: var(--flavor);
+}
+
+.flavor-tab.active {
+  background: var(--flavor);
+  border-color: var(--flavor);
+  color: #fff;
+}
+
+.flavor-tab:focus-visible {
+  outline: 2px solid var(--name);
+  outline-offset: 2px;
+}
+
+.flavor-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: 48px;
+  background: var(--flavor-tint);
+  transition: background 0.4s ease;
+  animation: flavor-in 0.5s ease-out;
+}
+
+.flavor-logo {
+  display: block;
+  width: 100%;
+}
+
+.flavor-info p {
+  margin-top: 24px;
+  max-width: 34ch;
+}
+
+.flavor-bottles {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+}
+
+/* Etiketten strekker seg over begge kolonnene */
+.flavor-label {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+}
+
+@keyframes flavor-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 /* Snurrebilde: bildet byttes når man beveger musa bortover */
 .scrubber {
   margin: 24px 0 0;
@@ -519,13 +688,22 @@ p {
   .project-grid {
     grid-template-columns: 1fr;
   }
-
     .project-title {
     font-size: 3.5rem;
   }
   .project-gallery {
     grid-template-columns: 1fr;
   }
+  .case-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 80px;
+  }
+  .flavor-panel {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+
   .next-project-title {
     font-size: 2.75rem;
   }

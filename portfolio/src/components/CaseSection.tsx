@@ -1,0 +1,44 @@
+import type { Section, Flavor } from '../data/portfolioData'
+import ImageScrubber from './ImageScrubber'
+import FlavorPicker from './FlavorPicker'
+
+type CaseSectionProps = {
+  section: Section
+  number: number
+  title: string // prosjekttittelen, brukes i alt-tekster
+  flavors?: Flavor[]
+}
+
+// Én del av prosjektsiden: tekst til venstre (blir stående mens man scroller),
+// bilder til høyre.
+function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
+  const label = String(number).padStart(2, '0')
+
+  return (
+    <section className="case-section">
+      <div className="case-text">
+        <p className="case-label">{label}</p>
+        <h2>{section.title}</h2>
+        <p>{section.text}</p>
+      </div>
+
+      <div className="case-media">
+        {section.spin && <ImageScrubber frames={section.spin} alt={title} />}
+
+        {section.showFlavors && flavors && <FlavorPicker flavors={flavors} />}
+
+        {section.images && section.images.length > 0 && (
+            <div
+                className={`case-images ${section.layout === 'grid' ? 'grid' : ''} ${section.fit === 'contain' ? 'contain' : ''}`}
+            >
+            {section.images.map((src, i) => (
+              <img key={src} src={src} alt={`${title}: ${section.title}, bilde ${i + 1}`} />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export default CaseSection
