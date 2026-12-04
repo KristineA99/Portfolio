@@ -280,8 +280,8 @@ export const projects: Project[] = [
         title: 'Flasken',
         text: 'Etiketten er laget for å fungere hele veien rundt flasken. Beveg musa over bildet for å snurre den.',
         spin: Array.from(
-          { length: 8 },
-          (_, i) => `/images/prosjekter/kravlos/snurr/${String(i + 1).padStart(2, '0')}.jpg`,
+          { length: 18 },
+          (_, i) => `/images/prosjekter/kravlos/snurr2/${String(i + 1).padStart(2, '0')}.jpg`,
         ),
       },
       // Emballasje og trykksaker
