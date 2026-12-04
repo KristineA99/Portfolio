@@ -425,6 +425,56 @@ export const projects: Project[] = [
     intro:
       'Denne festivalen kombinerer mat, musikk og foredrag med et stort fokus på å redusere matsvinn. All maten som serveres, lages av «uperfekte» råvarer og rester som vanligvis ville blitt kastet. Gjester får også oppskrifter med seg, slik at de kan lage rettene hjemme og bli inspirert til å bruke mat mer bærekraftig.',
     images: [],
+    facts: [
+      { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
+      { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
+      { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
+      { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
+    ],
+    sections: [
+      // Utfordring/mål med prosjektet.
+      {
+        title: 'Utfordringen',
+        text: 'Hvordan lage en festival som setter fokus på matsvinnn, og inspirerer folk til å bruke mat mer bærekraftig?',
+        layout: 'grid',
+        aspect: '3 / 4',
+        images: [
+          '/images/prosjekter/..',
+          '/images/prosjekter/...'
+        ]
+      },
+      // Logo og symbol
+      {
+        title: 'Logo',
+        text: '..',
+        fit: 'contain',
+        images: ['/images/prosjekter/...'],
+      },
+      // Mønster
+      {
+        title: 'Mønster',
+        text: '..',
+        images: ['/images/prosjekter/...'],
+      },
+
+      // Emballasje og trykksaker
+      {
+        title: 'Emballasje og trykksaker',
+        text: '..',
+        layout: 'grid',
+        images: [
+          '/images/prosjekter/..',
+          '/images/prosjekter/..',
+          '/images/prosjekter/..',
+          '/images/prosjekter/..',
+        ],
+      },
+      {
+        title: 'Refleksjon',
+        text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
+      },
+    ],
+    
   },
 
   // ------------- Monster Munch ------------- //
