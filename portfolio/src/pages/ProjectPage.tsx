@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/portfolioData'
+import ImageScrubber from '../components/ImageScrubber'
 
 function ProjectPage() {
   // Henter "slug" fra adressen, f.eks. "kravlos" fra /prosjekter/kravlos
@@ -49,6 +50,11 @@ function ProjectPage() {
         <img className="project-cover" src={project.image} alt={project.title} />
       ) : (
         <div className="project-cover placeholder" />
+      )}
+
+      {/* Snurrebilde, hvis prosjektet har et */}
+      {project.spin && project.spin.length > 0 && (
+        <ImageScrubber frames={project.spin} alt={project.title} />
       )}
 
       {/* Flere bilder, hvis prosjektet har noen */}

@@ -431,6 +431,38 @@ p {
   object-fit: cover;
 }
 
+/* Snurrebilde: bildet byttes når man beveger musa bortover */
+.scrubber {
+  margin: 24px 0 0;
+}
+
+.scrubber-stage {
+  cursor: ew-resize; /* pil som peker begge veier, viser at man kan dra sidelengs */
+  touch-action: pan-y; /* på mobil: sveip sidelengs snurrer, opp/ned scroller siden */
+  user-select: none;
+}
+
+.scrubber-stage img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain; /* hele flaska synes, ingenting klippes bort */
+  background: #ffffff;
+  pointer-events: none;
+}
+
+.scrubber-stage:focus-visible {
+  outline: 2px solid var(--name);
+  outline-offset: 4px;
+}
+
+.scrubber-hint {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+}
+
 /* Resten av bildene i to kolonner */
 .project-gallery {
   display: grid;

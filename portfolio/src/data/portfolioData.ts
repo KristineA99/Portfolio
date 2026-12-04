@@ -27,6 +27,7 @@ export type Project = {
   intro: string // lengre tekst som vises på prosjektsiden
   image?: string // forsidebilde, f.eks. '/images/prosjekter/kravlos/forside.jpg'
   images?: string[] // flere bilder som vises på prosjektsiden
+  spin?: string[] // valgfritt: bilder som byttes når man beveger musa (f.eks. en flaske som snurrer)
 }
 
 export const name = 'Kristine Aga'
@@ -44,7 +45,7 @@ export const bioImages: string[] = [
   '/images/mario.png',
   '/images/strikk.jpg',
   '/images/bingo.jpg',
-  '/images/sara.png',
+  '/images/tur.png',
 ]
 
 export const education: Education[] = [
@@ -203,7 +204,6 @@ export const skillGroups: SkillGroup[] = [
       'Datamodellering',
       'JASP',
       'Scrum',
-      'Kanban',
     ],
   },
 ]
@@ -217,7 +217,13 @@ export const projects: Project[] = [
       'Emballasje og identitet for en hard seltzer med smakskombinasjoner fra hele verden – lav på kalorier, mild og forfriskende.',
     intro:
       'Kravløs er en hard seltzer med unike og spennende smakskombinasjoner som tar deg med på en smakfull reise verden rundt. Med lavt kaloriinnhold og en forfriskende, mild smak er Kravløs det perfekte valget for enhver anledning.',
-    images: [],
+    images: [
+      '/images/prosjekter/kravlos/1-kopi.jpg'
+    ],
+        spin: Array.from(
+      { length: 24 },
+      (_, i) => `/images/prosjekter/kravlos/snurr/${String(i + 1).padStart(2, '0')}.jpg`,
+    ),
   },
   {
     slug: 'ukjent',
