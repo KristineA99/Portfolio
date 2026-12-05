@@ -250,7 +250,7 @@ export const projects: Project[] = [
       'Kravløs er en hard seltzer med unike og spennende smakskombinasjoner som tar deg med på en smakfull reise verden rundt. Med lavt kaloriinnhold og en forfriskende, mild smak er Kravløs det perfekte valget for enhver anledning.',
     image: '/images/prosjekter/kravlos/Flaske1.webp',
     facts: [
-      { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
+      { label: 'Kontekst', value: 'Skoleprosjekt, Selvvalgt Designprosjekt Westerdals' },
       { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
       { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
       { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
@@ -350,7 +350,7 @@ export const projects: Project[] = [
       'I Norge kan det være utfordrende å møte nye mennesker på grunn av en tilbaketrukket kultur. Derfor er Ukjent designet som en bar med fokus på å gjøre det enklere å knytte nye kontakter. Gjennom arrangementer som fremmer sosialt samvær, og et system der gjestene får et stempel som viser hvilket bord de skal sitte ved, skaper Ukjent en inkluderende atmosfære som oppmuntrer folk til å besøke baren alene.',
     image: '/images/prosjekter/ukjent/Skjerm1.webp',
     facts: [
-      { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
+      { label: 'Kontekst', value: 'Bachelor, Westerdals' },
       { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
       { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
       { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
@@ -426,7 +426,7 @@ export const projects: Project[] = [
       'Denne festivalen kombinerer mat, musikk og foredrag med et stort fokus på å redusere matsvinn. All maten som serveres, lages av «uperfekte» råvarer og rester som vanligvis ville blitt kastet. Gjester får også oppskrifter med seg, slik at de kan lage rettene hjemme og bli inspirert til å bruke mat mer bærekraftig.',
     images: [],
     facts: [
-      { label: 'Kontekst', value: 'Skoleprosjekt, Westerdals' },
+      { label: 'Kontekst', value: 'Skoleprosjekt, Designerens Samfunnsansvar , Westerdals' },
       { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
       { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
       { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },

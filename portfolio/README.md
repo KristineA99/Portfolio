@@ -1,9 +1,23 @@
 
 
-Legge til bilder:
-1. komprimer dem
-2. kjør npm run optimize-images
+## Legge til bilder:
 
+1. Eksporter bildet fra Photoshop, Illustrator eller mobilen, som vanlig. Du trenger ikke tenke på størrelse eller format.
+2. Legg bildet i riktig mappe i prosjektet. Dra det inn i Finder eller VS Code, for eksempel i
+
+portfolio/public/images/prosjekter/til-overs/
+Gi fila et enkelt navn uten æ, ø, å eller mellomrom, for eksempel plakat1.jpg.
+3. Kjør scriptet. Åpne terminalen i VS Code (**Ctrl + **), sjekk at du står i portfolio`-mappa, og skriv:
+
+bash
+npm run optimize-images
+Den skriver ut hvilke bilder som ble gjort mindre, for eksempel:
+
+prosjekter/til-overs/plakat1.jpg: 8200 KB -> 310 KB
+Bilder som allerede er små nok, blir ikke rørt.
+4. Skriv inn stien i koden i src/data/portfolioData.ts, for eksempel '/images/prosjekter/til-overs/plakat1.jpg'.
+Var bildet en PNG, har scriptet gjort det om til WebP. Da må stien slutte på .webp, ikke .png. Scriptet sier fra i utskriften, for eksempel plakat1.png -> plakat1.webp.
+5. Sjekk at det ser riktig ut med npm run dev
 
 
 
