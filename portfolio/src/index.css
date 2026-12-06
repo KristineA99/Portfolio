@@ -469,7 +469,9 @@ p {
 }
 
 .case-text h2 {
-  font-size: 3rem;
+  font-size: clamp(2rem, 2.8vw, 2.75rem); /* litt mindre på smale skjermer */
+  overflow-wrap: break-word; /* lange ord brytes i stedet for å stikke ut */
+  hyphens: auto; /* legger til bindestrek der ordet brytes */
   line-height: 1;
   color: var(--heading);
   margin-bottom: 20px;
@@ -521,6 +523,135 @@ p {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   background: #000;
+}
+
+/* ---------- Karusell (bla mellom bilder) ---------- */
+.carousel-stage {
+  position: relative; /* pilene plasseres oppå bildet */
+  touch-action: pan-y; /* sveip sidelengs blar, opp/ned scroller siden */
+  user-select: none;
+}
+
+.carousel-stage:focus-visible {
+  outline: 2px solid var(--name);
+  outline-offset: 4px;
+}
+
+.carousel-stage img {
+  display: block;
+  width: 100%;
+  max-height: 80vh;
+  object-fit: cover;
+  animation: carousel-in 0.4s ease-out;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0; /* skjult til man holder musa over bildet */
+  transition: opacity 0.3s ease;
+}
+
+.carousel-arrow.prev {
+  left: 16px;
+}
+
+.carousel-arrow.next {
+  right: 16px;
+}
+
+.carousel-stage:hover .carousel-arrow,
+.carousel-arrow:focus-visible {
+  opacity: 1;
+}
+
+.carousel-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.carousel-counter {
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.carousel-thumbs {
+  display: flex;
+  gap: 8px;
+}
+
+.carousel-thumb {
+  width: 48px;
+  height: 64px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.carousel-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-thumb:hover,
+.carousel-thumb.active {
+  opacity: 1;
+}
+
+@keyframes carousel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Mønster med fargevelger ---------- */
+.pattern-stage {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--pattern-color);
+  /* Mønsteret brukes som sjablong: bare formene får farge */
+  mask: var(--pattern-image) center / contain no-repeat;
+  transition: background-color 0.4s ease;
+}
+
+.pattern-swatches {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pattern-swatch {
+  width: 32px;
+  height: 32px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  outline: 1px solid var(--border);
+  outline-offset: 2px;
+}
+
+.pattern-swatch.active {
+  outline-width: 2px;
 }
 
 /* ---------- Smaksvelger ---------- */
@@ -705,5 +836,9 @@ p {
 
   .next-project-title {
     font-size: 2.75rem;
+  }
+
+  .carousel-arrow {
+    opacity: 1; /* på mobil finnes ikke hover, så pilene vises alltid */
   }
 }

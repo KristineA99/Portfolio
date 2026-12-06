@@ -1,6 +1,8 @@
 import type { Section, Flavor } from '../data/portfolioData'
 import ImageScrubber from './ImageScrubber'
 import FlavorPicker from './FlavorPicker'
+import ImageCarousel from './ImageCarousel'
+import PatternColors from './PatternColors'
 
 type CaseSectionProps = {
   section: Section
@@ -37,7 +39,25 @@ function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
             <video className="case-video" src={section.video} controls preload="metadata" />
           ))}
 
-        {section.images && section.images.length > 0 && (
+        {section.pattern && (
+          <PatternColors
+            image={section.pattern.image}
+            colors={section.pattern.colors}
+            alt={`${title}: ${section.title}`}
+          />
+        )}
+
+        {/* Karusell: bla mellom bildene */}
+        {section.layout === 'carousel' && section.images && section.images.length > 0 && (
+          <ImageCarousel
+            images={section.images}
+            alt={`${title}: ${section.title}`}
+            aspect={section.aspect}
+          />
+        )}
+
+        {/* Vanlige bilder: under hverandre eller i rutenett */}
+        {section.layout !== 'carousel' && section.images && section.images.length > 0 && (
             <div
                 className={`case-images ${section.layout === 'grid' ? 'grid' : ''} ${section.fit === 'contain' ? 'contain' : ''}`}
             >

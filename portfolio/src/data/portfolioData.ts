@@ -24,13 +24,14 @@ export type Section = {
   title: string
   text: string
   images?: string[]
-  layout?: 'stack' | 'grid' // stack = under hverandre (standard), grid = to kolonner
+  layout?: 'stack' | 'grid' | 'carousel' // stack = under hverandre (standard), grid = to kolonner, carousel = bla mellom bildene
   fit?: 'cover' | 'contain' // cover = fyller rammen (standard), contain = hele bildet på hvit bakgrunn
   aspect?: string // rammeform, f.eks. '3 / 4' (stående), '1 / 1' (kvadrat) eller '16 / 9' (liggende)
   spin?: string[] // snurrebilde i denne delen
   video?: string // film, f.eks. '/videos/kravlos.mp4'
   videoAutoplay?: boolean // true = spilles av automatisk uten lyd (som en GIF)
   showFlavors?: boolean // vis smaksvelgeren i denne delen
+  pattern?: { image: string; colors: string[] } // mønster man kan bytte farge på
 }
 
 // En smak (brukes bare av Kravløs)
@@ -424,7 +425,7 @@ export const projects: Project[] = [
       'En festival med mat, musikk og foredrag som setter fokus på matsvinn – all maten lages av «uperfekte» råvarer og rester.',
     intro:
       'Denne festivalen kombinerer mat, musikk og foredrag med et stort fokus på å redusere matsvinn. All maten som serveres, lages av «uperfekte» råvarer og rester som vanligvis ville blitt kastet. Gjester får også oppskrifter med seg, slik at de kan lage rettene hjemme og bli inspirert til å bruke mat mer bærekraftig.',
-    images: [],
+    image: '/images/prosjekter/til-overs/skilt.png',
     facts: [
       { label: 'Kontekst', value: 'Skoleprosjekt, Designerens Samfunnsansvar , Westerdals' },
       { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
@@ -432,43 +433,85 @@ export const projects: Project[] = [
       { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
     ],
     sections: [
+      
       // Utfordring/mål med prosjektet.
       {
         title: 'Utfordringen',
         text: 'Hvordan lage en festival som setter fokus på matsvinnn, og inspirerer folk til å bruke mat mer bærekraftig?',
-        layout: 'grid',
+        layout: 'stack',
         aspect: '3 / 4',
         images: [
-          '/images/prosjekter/..',
-          '/images/prosjekter/...'
+          '/images/prosjekter/til-overs/plakat-fargerik.png',
         ]
       },
-      // Logo og symbol
+      // Logo
       {
         title: 'Logo',
-        text: '..',
-        fit: 'contain',
-        images: ['/images/prosjekter/...'],
+        text: 'Logoen er designet for å være enkel og minneverdig, med en fokus på bærekraftig matbruk.',
+        images: ['/images/prosjekter/til-overs/LOGO.svg']
       },
+
       // Mønster
       {
         title: 'Mønster',
-        text: '..',
-        images: ['/images/prosjekter/...'],
+        text: 'Mønsteret er laget av silhuetter av grønnsaker ...',
+        pattern: {
+          image: '/images/prosjekter/til-overs/monster.svg',
+          colors: ['#1f5fae', '#e0461b', '#9bbf1e', '#1a1a1a'],
+        },
       },
 
-      // Emballasje og trykksaker
+      // Program
       {
-        title: 'Emballasje og trykksaker',
-        text: '..',
-        layout: 'grid',
+        title: 'Programplakater',
+        text: 'Programmet til festivalen er designet for å være lett å lese og forstå ...',
+        layout: 'carousel',
+        aspect: '3 / 4',
         images: [
-          '/images/prosjekter/..',
-          '/images/prosjekter/..',
-          '/images/prosjekter/..',
-          '/images/prosjekter/..',
+          '/images/prosjekter/til-overs/plakat-bla.png',
+          '/images/prosjekter/til-overs/plakat-orange.png',
+          '/images/prosjekter/til-overs/plakat-gron.png',
+          '/images/prosjekter/til-overs/plakat-fargerik-2.png',
         ],
       },
+
+      // Kart
+      {
+        title: 'Kart',
+        text: 'Kartet til festivalen er designet for å være lett å lese og forstå ...',
+        layout: 'grid',
+        aspect: '3 / 4',
+        images: [
+          '/images/prosjekter/til-overs/kart2.png',
+          '/images/prosjekter/til-overs/plakat-kart.png'
+        ]
+      },
+
+      // Reklame
+      {
+        title: 'Reklame',
+        text: 'Reklamen til festivalen er designet for å være attraktiv og informativ ...',
+        layout: 'carousel',
+        aspect: '3 / 4',
+        images: [
+          '/images/prosjekter/til-overs/plakat-bla.png',
+          '/images/prosjekter/til-overs/plakat-orange.png',
+          '/images/prosjekter/til-overs/plakat-gron.png',
+        ],
+      },
+
+      // Embalasje og trykksaker
+      {
+        title: 'Handlenett og poser',
+        text: 'Til en festival med fokus på bærekraft er det viktig å ha handlenett som kan brukes flere ganger og poser som ikke er laget av plast.',
+        layout: 'grid',
+        aspect: '3 / 4',
+        images: [
+          '/images/prosjekter/til-overs/pose.png',
+          '/images/prosjekter/til-overs/veske1.png',
+        ],
+      },
+
       {
         title: 'Refleksjon',
         text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
