@@ -21,8 +21,8 @@ export type SkillGroup = {
 
 // En del av prosjektsiden, f.eks. "Logo" eller "Mønster"
 export type Section = {
-  title: string
-  text: string
+  title?: string
+  text?: string
   images?: string[]
   layout?: 'stack' | 'grid' | 'carousel' // stack = under hverandre (standard), grid = to kolonner, carousel = bla mellom bildene
   fit?: 'cover' | 'contain' // cover = fyller rammen (standard), contain = hele bildet på hvit bakgrunn
@@ -31,10 +31,11 @@ export type Section = {
   video?: string // film, f.eks. '/videos/kravlos.mp4'
   videoAutoplay?: boolean // true = spilles av automatisk uten lyd (som en GIF)
   showFlavors?: boolean // vis smaksvelgeren i denne delen
-  patternTiles?: {
-    image: string // mønsteret (former på gjennomsiktig bakgrunn)
-    tiles: { background: string; color: string; wide?: boolean }[] // fargekombinasjonene
-  }
+  pattern?: {
+  image: string // mønsteret (former på gjennomsiktig bakgrunn)
+  cream: string // beige/hvit farge fra identiteten
+  colors: { name: string; color: string; light: string }[] // bakgrunnsfargene
+}
 }
 
 // En smak (brukes bare av Kravløs)
@@ -428,111 +429,107 @@ export const projects: Project[] = [
       'En festival med mat, musikk og foredrag som setter fokus på matsvinn – all maten lages av «uperfekte» råvarer og rester.',
     intro:
       'Denne festivalen kombinerer mat, musikk og foredrag med et stort fokus på å redusere matsvinn. All maten som serveres, lages av «uperfekte» råvarer og rester som vanligvis ville blitt kastet. Gjester får også oppskrifter med seg, slik at de kan lage rettene hjemme og bli inspirert til å bruke mat mer bærekraftig.',
-    image: '/images/prosjekter/til-overs/skilt.png',
+    image: '/images/prosjekter/til-overs/plakat-fargerik.webp',
     facts: [
-      { label: 'Kontekst', value: 'Skoleprosjekt, Designerens Samfunnsansvar , Westerdals' },
-      { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
+      { label: 'Kontekst', value: 'Skoleprosjekt, Gruppeprosjekt' },
+      { label: 'Rolle', value: 'Konsept ogidentitet' },
       { label: 'Verktøy', value: 'Illustrator, InDesign, Photoshop' },
-      { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
+      { label: 'Leveranser', value: 'Logo, mønster, plakater, trykksaker'},
     ],
     sections: [
-      
-      // Utfordring/mål med prosjektet.
-      {
-        title: 'Utfordringen',
-        text: 'Hvordan lage en festival som setter fokus på matsvinnn, og inspirerer folk til å bruke mat mer bærekraftig?',
-        layout: 'stack',
-        aspect: '3 / 4',
-        images: [
-          '/images/prosjekter/til-overs/plakat-fargerik.png',
-        ]
-      },
-      // Logo
-      {
-        title: 'Logo',
-        text: 'Logoen er designet for å være enkel og minneverdig, med en fokus på bærekraftig matbruk.',
-        images: ['/images/prosjekter/til-overs/LOGO.svg']
-      },
 
-      // Mønster
-        patternTiles: {
-          image: '/images/prosjekter/til-overs/monster.webp',
-          tiles: [
-            // Hovedplakaten: gradient med krem mønster
-            {
-              background: 'linear-gradient(135deg, #b53817 0%, #cba22d 35%, #a8c43a 55%, #3a62a4 85%)',
-              color: '#e8e5d8',
-              wide: true,
-            },
-            // Festivalplakatene: farget bakgrunn, krem mønster
-            { background: '#b84e1c', color: '#e8e5d8' },
-            { background: '#9ab12d', color: '#e8e5d8' },
-            { background: '#3a62a4', color: '#e8e5d8' },
-            // Programplakatene: farget bakgrunn, lysere mønster i samme farge
-            { background: '#b84e1c', color: '#cf8466' },
-            { background: '#9ab12d', color: '#c8d26e' },
-            { background: '#3a62a4', color: '#6390c4' },
-          ],
-        },
+  { title: 'Utfordringen', 
+    text: 'Hvordan lage en festival som setter fokus på matsvinn, og samtidig gjør det til en positiv opplevelse for gjestene? Festivalen skulle være både lærerik og underholdende, med mat, musikk og foredrag som inspirerer til å redusere matsvinn i hverdagen.', 
+    images: ['/images/prosjekter/til-overs/skilt.webp'] 
+  },
 
-      // Program
-      {
-        title: 'Programplakater',
-        text: 'Programmet til festivalen er designet for å være lett å lese og forstå ...',
-        layout: 'carousel',
-        aspect: '3 / 4',
-        images: [
-          '/images/prosjekter/til-overs/plakat-bla.png',
-          '/images/prosjekter/til-overs/plakat-orange.png',
-          '/images/prosjekter/til-overs/plakat-gron.png',
-          '/images/prosjekter/til-overs/plakat-fargerik-2.png',
-        ],
-      },
-
-      // Kart
-      {
-        title: 'Kart',
-        text: 'Kartet til festivalen er designet for å være lett å lese og forstå ...',
-        layout: 'grid',
-        aspect: '3 / 4',
-        images: [
-          '/images/prosjekter/til-overs/kart2.png',
-          '/images/prosjekter/til-overs/plakat-kart.png'
-        ]
-      },
-
-      // Reklame
-      {
-        title: 'Reklame',
-        text: 'Reklamen til festivalen er designet for å være attraktiv og informativ ...',
-        layout: 'carousel',
-        aspect: '3 / 4',
-        images: [
-          '/images/prosjekter/til-overs/plakat-bla.png',
-          '/images/prosjekter/til-overs/plakat-orange.png',
-          '/images/prosjekter/til-overs/plakat-gron.png',
-        ],
-      },
-
-      // Embalasje og trykksaker
-      {
-        title: 'Handlenett og poser',
-        text: 'Til en festival med fokus på bærekraft er det viktig å ha handlenett som kan brukes flere ganger og poser som ikke er laget av plast.',
-        layout: 'grid',
-        aspect: '3 / 4',
-        images: [
-          '/images/prosjekter/til-overs/pose.png',
-          '/images/prosjekter/til-overs/veske1.png',
-        ],
-      },
-
-      {
-        title: 'Refleksjon',
-        text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
-      },
+  // Logo
+  { title: 'Logo', 
+    text: 'Logoen er enkel og tydelig, som fungerer godt på både store og små flater.', 
+    layout: 'grid',
+    fit: 'contain',
+    images: [
+      '/images/prosjekter/til-overs/logo-2.svg', // den enkle logoen (ditt filnavn)
+      '/images/prosjekter/til-overs/logo-1.svg',
     ],
+  },
+
+  {
+    title: 'Mønster',
+    text: 'Mønsteret er inspirert av mat som ellers ville blitt kastet. Det er et lekent mønsker som kan brukes på ulike måter.',
+    pattern: {
+      image: '/images/prosjekter/til-overs/monster2.webp',
+      cream: '#fff9e3',
+      colors: [
+        { name: 'Oransje', color: '#e64d0c', light: '#f58c5c' },
+        { name: 'Grønn', color: '#97bd00', light: '#c0d35c' },
+        { name: 'Blå', color: '#1361af', light: '#719cc5' },
+      ],
+    },
     
   },
+
+  {
+    title: 'Logo og mønster',
+    layout: 'grid',
+    aspect: 'contain',
+    images: [
+    '/images/prosjekter/til-overs/tilovers-oransje.svg',
+      '/images/prosjekter/til-overs/tilovers-gron.svg',
+      '/images/prosjekter/til-overs/tilovers-bla.webp',
+      '/images/prosjekter/til-overs/tilovers-svart.svg',
+    ],
+  },
+
+  {
+    title: 'Plakater',
+    text: 'Plakatene er bruker hovedsakelig farger til å skape blikkfang, og mønsteret brukes som et lekent element i bakgrunnen. De er laget i tre fargekombinasjoner, som kan brukes hver for seg eller sammen.',
+    layout: 'carousel',
+    aspect: '4 / 3',
+    fit: 'contain',
+    images: [
+      '/images/prosjekter/til-overs/plakat-bla-3.jpg',
+      '/images/prosjekter/til-overs/plakat-orange-3.jpg',
+      '/images/prosjekter/til-overs/plakat-gron-3.jpg',
+      '/images/prosjekter/til-overs/plakat-bla.webp',
+      '/images/prosjekter/til-overs/plakat-orange.webp',
+      '/images/prosjekter/til-overs/plakat-gron.webp',
+      '/images/prosjekter/til-overs/plakat-fargerik-2.webp',
+      '/images/prosjekter/til-overs/plakat-bla-2.webp',
+      '/images/prosjekter/til-overs/plakat-orange-2.webp',
+      '/images/prosjekter/til-overs/plakat-gron-2.webp',
+      // …legg til alle plakatene her
+    ],
+  },
+
+
+
+  {
+  title: 'Kart',
+  text: 'Kartet viser hvor alt befinner seg på festivalområdet, og har en lekende stil som matcher resten av identiteten.',
+  layout: 'grid',
+  aspect: '3 / 4',
+  images: [
+    '/images/prosjekter/til-overs/plakat-kart.webp',
+    '/images/prosjekter/til-overs/kart2.webp'
+  ]
+  },
+
+  // Trykksaker
+  {
+    title: 'Poser',
+    text: 'Til en festival som har fokus på miljø og bærekraft, er det viktig å bruke gjenbrukbare poser. Her er to forslag til poser som kan brukes til festivalen.',
+    layout: 'grid',
+    aspect: '2 / 4',
+    images: [
+      '/images/prosjekter/til-overs/veske3.webp',
+      '/images/prosjekter/til-overs/pose.webp',
+    ],
+  },
+
+  { title: 'Refleksjon', text: '…' },
+  ],
+},
 
   // ------------- Monster Munch ------------- //
   {

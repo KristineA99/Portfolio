@@ -5,11 +5,12 @@ type ImageCarouselProps = {
   images: string[]
   alt: string
   aspect?: string // rammeform, f.eks. '3 / 4'
+  fit?: 'cover' | 'contain' // contain = hele bildet vises
 }
 
 // Ett stort bilde om gangen, med piler, teller og små miniatyrbilder under.
 // Kan styres med piltaster, og man kan sveipe på mobil.
-function ImageCarousel({ images, alt, aspect = '3 / 4' }: ImageCarouselProps) {
+function ImageCarousel({ images, alt, aspect = '3 / 4', fit = 'cover' }: ImageCarouselProps) {
   const [index, setIndex] = useState(0)
   const startX = useRef<number | null>(null) // hvor fingeren/musa startet et sveip
 
@@ -53,7 +54,7 @@ function ImageCarousel({ images, alt, aspect = '3 / 4' }: ImageCarouselProps) {
           key={images[index]}
           src={images[index]}
           alt={`${alt}, bilde ${index + 1} av ${images.length}`}
-          style={{ aspectRatio: aspect }}
+          style={{ aspectRatio: aspect, objectFit: fit }}
           draggable={false}
         />
 

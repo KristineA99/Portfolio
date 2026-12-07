@@ -2,7 +2,7 @@ import type { Section, Flavor } from '../data/portfolioData'
 import ImageScrubber from './ImageScrubber'
 import FlavorPicker from './FlavorPicker'
 import ImageCarousel from './ImageCarousel'
-import PatternTiles from './PatternTiles'
+import PatternPlayground from './PatternPlayground'
 
 type CaseSectionProps = {
   section: Section
@@ -39,11 +39,12 @@ function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
             <video className="case-video" src={section.video} controls preload="metadata" />
           ))} 
 
-        {section.patternTiles && (
-          <PatternTiles
-            image={section.patternTiles.image}
-            tiles={section.patternTiles.tiles}
-            alt={`${title}: ${section.title} i ulike fargekombinasjoner`}
+        {section.pattern && (
+          <PatternPlayground
+          image={section.pattern.image}
+          cream={section.pattern.cream}
+          colors={section.pattern.colors}
+          alt={section.title}
           />
         )}
 
@@ -53,6 +54,7 @@ function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
             images={section.images}
             alt={`${title}: ${section.title}`}
             aspect={section.aspect}
+            fit={section.fit}
           />
         )}
 
