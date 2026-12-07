@@ -31,7 +31,10 @@ export type Section = {
   video?: string // film, f.eks. '/videos/kravlos.mp4'
   videoAutoplay?: boolean // true = spilles av automatisk uten lyd (som en GIF)
   showFlavors?: boolean // vis smaksvelgeren i denne delen
-  pattern?: { image: string; colors: string[] } // mønster man kan bytte farge på
+  patternTiles?: {
+    image: string // mønsteret (former på gjennomsiktig bakgrunn)
+    tiles: { background: string; color: string; wide?: boolean }[] // fargekombinasjonene
+  }
 }
 
 // En smak (brukes bare av Kravløs)
@@ -452,14 +455,25 @@ export const projects: Project[] = [
       },
 
       // Mønster
-      {
-        title: 'Mønster',
-        text: 'Mønsteret er laget av silhuetter av grønnsaker ...',
-        pattern: {
-          image: '/images/prosjekter/til-overs/monster.svg',
-          colors: ['#1f5fae', '#e0461b', '#9bbf1e', '#1a1a1a'],
+        patternTiles: {
+          image: '/images/prosjekter/til-overs/monster.webp',
+          tiles: [
+            // Hovedplakaten: gradient med krem mønster
+            {
+              background: 'linear-gradient(135deg, #b53817 0%, #cba22d 35%, #a8c43a 55%, #3a62a4 85%)',
+              color: '#e8e5d8',
+              wide: true,
+            },
+            // Festivalplakatene: farget bakgrunn, krem mønster
+            { background: '#b84e1c', color: '#e8e5d8' },
+            { background: '#9ab12d', color: '#e8e5d8' },
+            { background: '#3a62a4', color: '#e8e5d8' },
+            // Programplakatene: farget bakgrunn, lysere mønster i samme farge
+            { background: '#b84e1c', color: '#cf8466' },
+            { background: '#9ab12d', color: '#c8d26e' },
+            { background: '#3a62a4', color: '#6390c4' },
+          ],
         },
-      },
 
       // Program
       {
