@@ -350,7 +350,7 @@ export const projects: Project[] = [
       'En bar designet for å gjøre det lettere å møte nye mennesker, med sosiale arrangementer og et stempelsystem som viser hvilket bord du skal sitte ved.',
     intro:
       'I Norge kan det være utfordrende å møte nye mennesker på grunn av en tilbaketrukket kultur. Derfor er Ukjent designet som en bar med fokus på å gjøre det enklere å knytte nye kontakter. Gjennom arrangementer som fremmer sosialt samvær, og et system der gjestene får et stempel som viser hvilket bord de skal sitte ved, skaper Ukjent en inkluderende atmosfære som oppmuntrer folk til å besøke baren alene.',
-    image: '/images/prosjekter/ukjent/Skjerm1.webp',
+    image: '/images/prosjekter/ukjent/skjerm2.webp',
     facts: [
       { label: 'Kontekst', value: 'Bachelor, Westerdals' },
       { label: 'Rolle', value: 'Konsept, identitet og emballasje' },
@@ -358,17 +358,27 @@ export const projects: Project[] = [
       { label: 'Leveranser', value: 'Logo, mønster, etiketter, eske, trykksaker' },
     ],
     sections: [
+
       // Utfordring/mål med prosjektet.
       {
         title: 'Utfordringen',
         text: 'Hvordan klare å skape en bar som har som mål å gjøre det enklere å møte nye mennesker, i en kultur som er kjent for å være tilbaketrukket og skeptisk til å snakke med fremmede?',
-        layout: 'grid',
+        fit: 'cover',
         aspect: '3 / 4',
         images: [
-          '/images/prosjekter/ukjent/Sosialbingo1.webp',
-          '/images/prosjekter/ukjent/Sosialbingo2.webp'
+          '/images/prosjekter/ukjent/eksterior.webp',
         ]
       },
+
+      // Ide
+      {
+        title: 'Ide',
+        text: 'For å få nordmen litt ut av komforsonen så bruker baren stempel som gir kundene et bord. Her kan det konne andre som også har fått samme bordnummer.',
+        images: [
+           '/images/prosjekter/ukjent/Stempel.jpg'
+        ]
+      },
+
       // Logo og symbol
       {
         title: 'Logo',
@@ -376,6 +386,7 @@ export const projects: Project[] = [
         fit: 'contain',
         images: ['/images/prosjekter/ukjent/Logo.webp'],
       },
+
       // Mønster
       {
         title: 'Mønster',
@@ -388,7 +399,9 @@ export const projects: Project[] = [
       {
         title: 'Drikkemeny',
         text: 'Drikkemenyen er designet for å gi en unik opplevelse, med enkelte og kreative drikker som reflekterer baren sin kultur.',
-        layout: 'grid',
+        layout: 'carousel',
+        aspect: '4 / 3',
+        fit: 'contain',
         images: [
           '/images/prosjekter/ukjent/1.webp',
           '/images/prosjekter/ukjent/2.webp',
@@ -398,16 +411,47 @@ export const projects: Project[] = [
         ],
       },
 
+      // Reklameplakater
+      {
+        title: 'Reklameplakater',
+        text: 'Plakatene gjenspeiler et varmt og inkluderende miljø som samler folk gjennom god musikk og drikke.',
+        layout: 'grid',
+        aspect: '2 / 3',
+        images: [
+          '/images/prosjekter/ukjent/plakat2.webp',
+          '/images/prosjekter/ukjent/plakat4.webp',
+          '/images/prosjekter/ukjent/plakat1.webp',
+          '/images/prosjekter/ukjent/plakat3.webp',
+        ],
+      },
+
+      //Visittkort
+      {
+        title: 'Visittkort',
+        images: [
+          '/images/prosjekter/ukjent/kort3.jpg',
+        ],
+      },
+      
+      // Sosialbingo
+      {
+        title: 'Sosialbingo',
+        text: 'For å gjøre det lettere å starte å snakke med ukjente kan man ta i bruk sosialbingoen.',
+        layout: 'grid',
+        aspect: '3 / 4',
+        images: [
+          '/images/prosjekter/ukjent/Sosialbingo1.webp',
+          '/images/prosjekter/ukjent/Sosialbingo2.webp'
+        ]
+      },
+
       // Emballasje og trykksaker
       {
-        title: 'Emballasje og trykksaker',
-        text: 'Mønsteret går igjen på esken, handlenettet og visittkortene, i én farge for å holde det enkelt og rimelig å trykke.',
         layout: 'grid',
+        aspect: '3 / 4',
         images: [
-          '/images/prosjekter/ukjent/Stempel.jpg',
-          '/images/prosjekter/ukjent/Telefon.webp',
           '/images/prosjekter/ukjent/Mac.webp',
-          '/images/prosjekter/ukjent/Kort1.jpg',
+          '/images/prosjekter/ukjent/kort1.jpg',
         ],
       },
     ],
