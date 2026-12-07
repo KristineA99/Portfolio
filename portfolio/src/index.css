@@ -1,6 +1,20 @@
 /* Skrifttyper fra Google Fonts: en smal serif til overskrifter, Inter til brødtekst */
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap');
 
+/* Musepekere: tom pil til vanlig, fylt pil over noe som kan klikkes */
+:root {
+  --cursor: image-set(url('/cursor/peker.png') 1x, url('/cursor/peker@2x.png') 2x) 1 1, auto;
+  --cursor-klikk: image-set(url('/cursor/peker-klikk.png') 1x, url('/cursor/peker-klikk@2x.png') 2x) 1 1, pointer;
+}
+
+html {
+  cursor: var(--cursor);
+}
+
+a, button, summary, select, label[for] {
+  cursor: var(--cursor-klikk);
+}
+
 /* CSS-variabler: endre fargene ett sted, så endres de overalt */
 :root {
   --bg: #fff8d4;
@@ -210,7 +224,7 @@ p {
   padding: 6px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  cursor: pointer; /* viser en "hånd" så man skjønner at den kan klikkes */
+  cursor: var(--cursor-klikk);
   transition:
     background 0.2s ease,
     color 0.2s ease;
@@ -556,7 +570,7 @@ p {
   background: var(--bg);
   color: var(--text);
   font-size: 1.2rem;
-  cursor: pointer;
+  cursor: var(--cursor-klikk);
   opacity: 0; /* skjult til man holder musa over bildet */
   transition: opacity 0.3s ease;
 }
@@ -585,20 +599,25 @@ p {
 .carousel-counter {
   font-size: 0.9rem;
   font-style: italic;
+  white-space: nowrap;
 }
 
 .carousel-thumbs {
   display: flex;
   gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .carousel-thumb {
+  flex-shrink: 0;
   width: 48px;
   height: 64px;
   padding: 0;
   border: none;
   background: none;
-  cursor: pointer;
+  cursor: var(--cursor-klikk);
   opacity: 0.4;
   transition: opacity 0.3s ease;
 }
@@ -664,7 +683,7 @@ p {
   height: 36px;
   border: none;
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-klikk);
   outline: 1px solid transparent;
   outline-offset: 3px;
   transition: outline-color 0.2s ease;
@@ -684,7 +703,7 @@ p {
   padding: 7px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-klikk);
 }
 
 .playground-tone.active {
@@ -722,7 +741,7 @@ p {
   padding: 8px 18px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  cursor: pointer;
+  cursor: var(--cursor-klikk);
 }
 
 .flavor-tab:hover {
@@ -876,7 +895,7 @@ p {
   }
   
   .case-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin-top: 80px;
   }

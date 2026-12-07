@@ -44,7 +44,7 @@ function CaseSection({ section, number, title, flavors }: CaseSectionProps) {
           image={section.pattern.image}
           cream={section.pattern.cream}
           colors={section.pattern.colors}
-          alt={section.title}
+          alt={section.title ?? title}
           />
         )}
 

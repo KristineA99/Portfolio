@@ -308,11 +308,8 @@ export const projects: Project[] = [
           '/images/prosjekter/kravlos/Visittkort3.webp',
         ],
       },
-      {
-        title: 'Refleksjon',
-        text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
-      },
     ],
+
     flavors: [
       {
         name: 'Grapefrukt & tranebær',
@@ -413,10 +410,6 @@ export const projects: Project[] = [
           '/images/prosjekter/ukjent/Kort1.jpg',
         ],
       },
-      {
-        title: 'Refleksjon',
-        text: 'Skriv her hva du lærte av prosjektet, og hva du ville gjort annerledes i dag.',
-      },
     ],
   },
 
@@ -472,7 +465,7 @@ export const projects: Project[] = [
   {
     title: 'Logo og mønster',
     layout: 'grid',
-    aspect: 'contain',
+    fit: 'contain',
     images: [
     '/images/prosjekter/til-overs/tilovers-oransje.svg',
       '/images/prosjekter/til-overs/tilovers-gron.svg',
@@ -502,8 +495,6 @@ export const projects: Project[] = [
     ],
   },
 
-
-
   {
   title: 'Kart',
   text: 'Kartet viser hvor alt befinner seg på festivalområdet, og har en lekende stil som matcher resten av identiteten.',
@@ -526,8 +517,6 @@ export const projects: Project[] = [
       '/images/prosjekter/til-overs/pose.webp',
     ],
   },
-
-  { title: 'Refleksjon', text: '…' },
   ],
 },
 
