@@ -2,9 +2,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap');
 
 /* Musepekere: tom pil til vanlig, fylt pil over noe som kan klikkes */
+
+/* Reserve: vanlig url() som alle nettlesere forstår */
 :root {
-  --cursor: image-set(url('/cursor/peker.png') 1x, url('/cursor/peker@2x.png') 2x) 1 1, auto;
-  --cursor-klikk: image-set(url('/cursor/peker-klikk.png') 1x, url('/cursor/peker-klikk@2x.png') 2x) 1 1, pointer;
+  --cursor: url('/cursor/peker.png') 1 1, auto;
+  --cursor-klikk: url('/cursor/peker-klikk.png') 1 1, pointer;
+}
+
+/* Oppgradering: skarpe retina-pekere, kun i nettlesere som støtter image-set() i cursor */
+@supports (cursor: image-set(url('/cursor/peker.png') 1x) 1 1, auto) {
+  :root {
+    --cursor: image-set(url('/cursor/peker.png') 1x, url('/cursor/peker@2x.png') 2x) 1 1, auto;
+    --cursor-klikk: image-set(url('/cursor/peker-klikk.png') 1x, url('/cursor/peker-klikk@2x.png') 2x) 1 1, pointer;
+  }
 }
 
 html {
@@ -186,11 +196,10 @@ p {
   filter: brightness(1);
 }
 
-/* Mobil: stripene ligger under hverandre, det du trykker på blir høyere */
+/* Mobil: samme stående striper, bare litt lavere */
 @media (max-width: 768px) {
   .bio-gallery {
-    flex-direction: column;
-    height: 560px;
+    height: 360px;
   }
 }
 
