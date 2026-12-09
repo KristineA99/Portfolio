@@ -60,6 +60,7 @@ export type Project = {
   facts?: { label: string; value: string }[] // faktaboks øverst
   sections?: Section[] // delene av prosjektsiden
   flavors?: Flavor[] // smakene (bare Kravløs)
+  comingSoon?: boolean // true = bildet blir uskarpt med "Kommer snart"-tekst
 }
 
 export const name = 'Kristine Aga'
@@ -570,9 +571,10 @@ export const projects: Project[] = [
     title: 'Monster Munch',
     category: 'Programmering og spilldesign',
     description:
-      '"Munch your way to an A." Et spill som skal hjelpe studenter med å lære seg pensum.',
+      'Kommer snart..',
     intro:
       'Monster Munch er et spill som skal hjelpe studenter med å lære seg pensum. Spillet er designet for å gjøre læringen mer engasjerende og effektiv.',
-    images: [],
+    image: '/images/prosjekter/monster-munch/monster.gif',
+    comingSoon: true,
   },
 ]

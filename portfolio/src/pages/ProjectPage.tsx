@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/portfolioData'
 import CaseSection from '../components/CaseSection'
+import ComingSoonImage from '../components/ComingSoonImage'
 
 function ProjectPage() {
   // Henter "slug" fra adressen, f.eks. "kravlos" fra /prosjekter/kravlos
@@ -58,7 +59,9 @@ function ProjectPage() {
       )}
 
       {/* Hovedbilde */}
-      {project.image ? (
+      {project.comingSoon && project.image ? (
+        <ComingSoonImage className="project-cover" src={project.image} alt={project.title} />
+      ) : project.image ? (
         <img className="project-cover" src={project.image} alt={project.title} />
       ) : (
         <div className="project-cover placeholder" />

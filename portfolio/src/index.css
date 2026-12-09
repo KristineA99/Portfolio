@@ -1,5 +1,5 @@
 /* Skrifttyper fra Google Fonts: en smal serif til overskrifter, Inter til brødtekst */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;700&display=swap');
 
 /* Musepekere: tom pil til vanlig, fylt pil over noe som kan klikkes */
 
@@ -244,6 +244,64 @@ p {
 .course-tag.active {
   background: var(--text);
   color: var(--bg);
+}
+
+/* ---------- Kommer snart (kikkhull) ---------- */
+/* Bildet er uskarpt, men skarpt i en sirkel rundt musa */
+.coming-soon {
+  --x: -100px; /* musas posisjon, oppdateres fra ComingSoonImage.tsx */
+  --y: -100px;
+  --hole: 40px; /* størrelsen på kikkhullet */
+  position: relative;
+  width: 180px;
+  height: 120px;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.coming-soon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated; /* holder pikslene skarpe */
+}
+
+.coming-soon-blur {
+  filter: blur(8px);
+}
+
+.coming-soon-sharp {
+    mask-image: radial-gradient(circle var(--hole) at var(--x) var(--y), #000 60%, transparent 100%);
+}
+
+.coming-soon-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  pointer-events: none; /* teksten skal ikke stoppe musa */
+}
+
+/* Stor versjon på prosjektsiden */
+.coming-soon.project-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  --hole: 120px;
+}
+
+.project-cover .coming-soon-blur {
+  filter: blur(24px);
+}
+
+.project-cover .coming-soon-text {
+  font-size: clamp(2rem, 6vw, 4rem);
 }
 
 /* Synlig ramme når man navigerer med tastatur (Tab) */

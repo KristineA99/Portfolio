@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Project } from '../data/portfolioData'
+import ComingSoonImage from './ComingSoonImage'
 
 type ProjectCardProps = {
   project: Project
@@ -15,7 +16,9 @@ function ProjectCard({ project }: ProjectCardProps) {
         <span className="project-link">Se prosjektet →</span>
       </div>
       <div className="project-image-wrapper">
-        {project.image ? (
+        {project.comingSoon && project.image ? (
+          <ComingSoonImage src={project.image} alt={project.title} />
+        ) : project.image ? (
           <img className="project-image" src={project.image} alt={project.title} />
         ) : (
           <div className="project-image placeholder" />
